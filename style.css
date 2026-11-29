@@ -536,6 +536,8 @@ section {
     width: 100%;
     max-width: 300px;
     margin: 0 auto;
+    /* Drop-shadow diletakkan di container agar tidak di-clip oleh overflow:hidden di wrapper */
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
 }
 
 .hero-image-wrapper {
@@ -550,6 +552,12 @@ section {
     justify-content: center;
     align-items: flex-end;
     padding-top: 30px;
+    /* Safari fix: paksa WebKit menghormati border-radius + overflow:hidden */
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
+    isolation: isolate;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
 }
 
 .hero-image-wrapper img {
@@ -557,7 +565,6 @@ section {
     height: auto;
     display: block;
     object-fit: contain;
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
     -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
     mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
 }
